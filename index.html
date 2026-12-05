@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4ead9">
+  <title>Little Launchpad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Little Launchpad home"><span class="brand-mark">?</span><span>little launchpad</span></a>
+      <div class="top-actions">
+        <label class="search"><span>?</span><input id="search" type="search" placeholder="Find an app or folder." aria-label="Search apps and folders"><kbd>/</kbd></label>
+        <button class="icon-button" id="theme-toggle" title="Switch theme" aria-label="Switch theme"></button>
+        <button class="avatar" title="Your desktop">J</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow" id="date-label">YOUR LITTLE CORNER OF THE INTERNET</p><h1>Everything in its <em>place.</em></h1><p class="subhead">A home for all the things you open every day.</p></div>
+      <button class="primary" id="add-folder"><span>+</span> New folder</button>
+    </section>
+
+    <section class="quick-row" aria-label="Quick access">
+      <div class="section-label"><span>QUICK ACCESS</span><span class="tiny-note">the usual suspects</span></div>
+      <div class="quick-grid" id="quick-grid"></div>
+    </section>
+
+    <section class="folders-section">
+      <div class="section-label"><span>YOUR FOLDERS <span id="folder-count" class="count"></span></span><button id="sort-button" class="text-button">Recently used <span>?</span></button></div>
+      <div class="folder-grid" id="folder-grid"></div>
+    </section>
+    <footer><span>Made for your desktop, with a little nostalgia <b>?</b></span><button id="export-button" class="text-button">Export backup ?</button></footer>
+  </main>
+
+  <dialog id="folder-dialog" class="modal">
+    <form method="dialog" id="folder-form">
+      <div class="modal-head"><div><p class="eyebrow">MAKE A LITTLE SPACE</p><h2 id="folder-dialog-title">New folder</h2></div><button class="close" value="cancel" aria-label="Close">x</button></div>
+      <label class="field-label">Folder name<input id="folder-name" maxlength="28" placeholder="e.g. Creative corner" required></label>
+      <label class="field-label">Folder icon<select id="folder-icon"><option value="gallery">Gallery / photos</option><option value="games">Games</option><option value="school">School</option><option value="documents">Documents</option><option value="code">Code / development</option><option value="creative">Creative</option><option value="music">Music</option><option value="video">Movies / video</option><option value="social">Social</option><option value="shopping">Shopping</option><option value="other">Other</option></select></label>
+      <label class="field-label">Choose a color<select id="folder-color"><option value="lavender">Lavender</option><option value="peach">Peach</option><option value="mint">Mint</option><option value="blue">Sky blue</option><option value="pink">Pink</option><option value="lemon">Butter yellow</option></select></label>
+      <div class="modal-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="save-folder" value="default">Save folder</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="apps-dialog" class="modal wide">
+    <form method="dialog" id="apps-form">
+      <div class="modal-head"><div><p class="eyebrow" id="apps-kicker">YOUR SPACE</p><h2 id="apps-title">Folder</h2></div><button class="close" value="cancel" aria-label="Close">x</button></div>
+      <div class="apps-toolbar"><span id="apps-hint">Drag apps to rearrange them.</span><button type="button" id="add-app" class="secondary small">+ Add app</button><button type="button" id="rename-folder" class="secondary small">Rename</button></div>
+      <div class="apps-grid" id="apps-grid"></div>
+      <div class="modal-actions"><button type="button" class="danger-link" id="delete-folder">Delete folder</button><button class="primary" value="default">Done</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="app-dialog" class="modal">
+    <form method="dialog" id="app-form">
+      <div class="modal-head"><div><p class="eyebrow">ADD A SHORTCUT</p><h2 id="app-dialog-title">Add an app</h2></div><button class="close" value="cancel" aria-label="Close">x</button></div>
+      <label class="field-label">App name<input id="app-name" maxlength="28" placeholder="e.g. Spotify" required></label>
+      <label class="field-label">Website or link<input id="app-url" type="url" placeholder="https://." required></label>
+      <label class="field-label">Emoji icon<input id="app-icon" maxlength="4" placeholder="??" value="?"></label>
+      <div class="modal-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="save-app" value="default">Add app</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
