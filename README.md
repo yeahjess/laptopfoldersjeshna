@@ -1,29 +1,25 @@
-# Little Launchpad
+# Laptop Folders
 
-A small, retro-inspired laptop home screen for grouping website shortcuts into app-like folders. It runs locally in your browser and saves your setup in that browser using `localStorage`.
+A Windows desktop app based on the MIT-licensed Prysm Folder project. It creates real desktop `.appfolder` items, opens them on hover, and lets you put apps, files, folders, and websites inside. This fork adds a per-folder icon choice: the original live app grid, or a picture you choose.
 
-## Open it
+## Build on Windows 11
 
-Open `index.html` in a current browser. No install or build step is needed. The Google Fonts import is optional; without internet, the browser uses the included serif and sans-serif fallbacks.
+1. Open this folder in File Explorer.
+2. Double-click `build.bat`.
+3. When it finishes, run `Prysm Folder.exe` and follow the installer prompts.
+4. Right-click the desktop, choose **New  Prysm Folder**, and name it.
+5. Open a folder, right-click an empty area, then choose **Choose a picture for this folder**. To restore the live app-grid icon, use the same menu and choose **Use app-grid folder icon**.
 
-## What it can do
+The chosen picture is copied into the app's local data folder. Existing Prysm behavior remains: hover-to-open, drag in apps or files, reorder items, and switch between See-through and Solid looks from the gear menu.
 
-- Create, rename, recolor, icon, open, and delete folders
-- Add, edit, remove, open, and drag to reorder website shortcuts
-- Search across folder and app names; press `/` to focus search
-- Quick access row, dark mode, and JSON backup export
-- Layout adapts to laptop and mobile-sized screens
+## Requirements
 
-Shortcuts open websites in a new browser tab. A normal web page cannot organize or launch native Windows applications as though it were the operating system; this dashboard groups web links. Changes are stored in the current browser profile, so use **Export backup** before clearing browser data or moving to another computer.
+- Windows 11
+- The .NET Framework 4.8 C# compiler that ships with Windows
 
-## Publish on GitHub Pages
+The app stores each folder's icon and settings in its `.appfolder` desktop file. User-selected pictures are copied into `%APPDATA%\Prysm Folder` so the desktop icon does not depend on the picture's original location.
 
-1. Create a new GitHub repository (for example, `little-launchpad`).
-2. Upload `index.html`, `style.css`, `app.js`, and this `README.md` to the repository root.
-3. In the repository, open **Settings  Pages**. Select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. GitHub will show the published Pages URL in that section.
+## License and attribution
 
-## Customize
-
-Edit the `starter` object near the top of `app.js` to change the initial folders and shortcuts. Users can customize their own folders from the interface; their changes stay in their browser. Category folder illustrations are stored in `icons/`.
+This project is derived from [Prysm Folder](https://github.com/Peteboii/Prysm-Folder) by Peteboii. The upstream source is under the MIT License; see `LICENSE` for its copyright and terms. The custom picture-icon option is an addition in this fork.
 
