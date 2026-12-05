@@ -1,25 +1,21 @@
-# Laptop Folders
+# Pocket Folders
 
-A Windows desktop app based on the MIT-licensed Prysm Folder project. It creates real desktop `.appfolder` items, opens them on hover, and lets you put apps, files, folders, and websites inside. This fork adds a per-folder icon choice: the original live app grid, or a picture you choose.
+Pocket Folders is an original Windows desktop app for grouping apps, files, folders, and websites into phone-style folders. It creates a desktop shortcut for each group and generates a matching icon.
 
-## Build on Windows 11
+## Build and open
 
-1. Open this folder in File Explorer.
-2. Double-click `build.bat`.
-3. When it finishes, run `Prysm Folder.exe` and follow the installer prompts.
-4. Right-click the desktop, choose **New  Prysm Folder**, and name it.
-5. Open a folder, right-click an empty area, then choose **Choose a picture for this folder**. To restore the live app-grid icon, use the same menu and choose **Use app-grid folder icon**.
+1. Double-click `build.bat` on Windows.
+2. Run the generated `Pocket Folders.exe`.
+3. Choose **New folder**. A desktop shortcut is created for the group.
+4. Open the group and choose **+ Add** to add apps/files or websites.
+5. Choose **Folder logo  Upload a picture** for a custom image, or **Use app-grid icon** to show the first four app icons.
 
-The chosen picture is copied into the app's local data folder. Existing Prysm behavior remains: hover-to-open, drag in apps or files, reorder items, and switch between See-through and Solid looks from the gear menu.
+Drop files onto an open folder window to add them. Double-click an item to open it. Removing an item from the app does not delete the original file.
 
-## Requirements
+## Notes
 
-- Windows 11
-- The .NET Framework 4.8 C# compiler that ships with Windows
-
-The app stores each folder's icon and settings in its `.appfolder` desktop file. User-selected pictures are copied into `%APPDATA%\Prysm Folder` so the desktop icon does not depend on the picture's original location.
-
-## License and attribution
-
-This project is derived from [Prysm Folder](https://github.com/Peteboii/Prysm-Folder) by Peteboii. The upstream source is under the MIT License; see `LICENSE` for its copyright and terms. The custom picture-icon option is an addition in this fork.
+- Designed for Windows 10/11 with the .NET Framework C# compiler included with Windows.
+- Folder data and uploaded pictures are stored under `%APPDATA%\Pocket Folders`.
+- The desktop items are Windows shortcuts to this app, with generated `.ico` files.
+- This first version opens folders on click/double-click; it does not use a background hover monitor.
 
